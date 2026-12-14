@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local databases and environment secrets
+datos/*.db
+.env
+.env.*
+!.env.example
+
+# Android / Gradle build output and local SDK paths
+android/.gradle/
+android/**/build/
+android/local.properties
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

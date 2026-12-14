@@ -1,0 +1,82 @@
+{
+    "info": {
+        "name": "MTB · TurboPerformance API",
+        "_postman_id": "mtb-turboperformance-api-2026",
+        "description": "Colección para probar el CRUD de activos de MTB.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:5000"
+        },
+        {
+            "key": "asset_id",
+            "value": "1"
+        }
+    ],
+    "item": [
+        {
+            "name": "GET - Estado del servicio",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api"
+            }
+        },
+        {
+            "name": "GET - Todos los activos",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/activos"
+            }
+        },
+        {
+            "name": "GET - Buscar por serie o etiqueta",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/api/activos?q=TP-MON-001"
+            }
+        },
+        {
+            "name": "POST - Crear activo",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"etiqueta\": \"TP-MON-099\",\n    \"numero_serie\": \"DELL-SN-000099\",\n    \"nombre\": \"Monitor Dell P2422H\",\n    \"tipo\": \"Monitor\",\n    \"ubicacion\": \"Oficina · Piso 2\",\n    \"estado\": \"Operativo\",\n    \"notas\": \"Alta desde Postman\"\n}"
+                },
+                "url": "{{base_url}}/api/activos"
+            }
+        },
+        {
+            "name": "PUT - Actualizar activo",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"ubicacion\": \"Soporte técnico\",\n    \"estado\": \"En reparación\"\n}"
+                },
+                "url": "{{base_url}}/api/activos/{{asset_id}}"
+            }
+        },
+        {
+            "name": "DELETE - Eliminar activo",
+            "request": {
+                "method": "DELETE",
+                "url": "{{base_url}}/api/activos/{{asset_id}}"
+            }
+        }
+    ]
+}

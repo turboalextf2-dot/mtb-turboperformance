@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="Control inteligente de activos de TurboPerformance.">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <title>MTB · TurboPerformance</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="MTB inicio">
+      <span class="brand-mark">M<span>T</span></span>
+      <span class="brand-copy"><strong>MTB</strong><small>TURBOPERFORMANCE</small></span>
+    </a>
+    <div class="topbar-right"><span class="connection-dot"></span><span class="connection-label">Sistema activo</span><button class="avatar" aria-label="Perfil">TP</button></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE CONTROL</div><h1>Hola, equipo<span class="accent">.</span></h1><p class="subtitle">Todo tu inventario, bajo control.</p></div>
+      <div class="date-chip"><span class="date-icon">◷</span><span id="today-label">Control de activos</span></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Resumen de activos">
+      <article class="stat-card stat-total"><div class="stat-top"><span>Total activos</span><span class="stat-icon">▦</span></div><strong id="stat-total">—</strong><small>En inventario</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Operativos</span><span class="stat-icon icon-green">✓</span></div><strong id="stat-operational">—</strong><small>Listos para usar</small></article>
+      <article class="stat-card"><div class="stat-top"><span>En reparación</span><span class="stat-icon icon-amber">⌁</span></div><strong id="stat-repair">—</strong><small>Requieren atención</small></article>
+    </section>
+
+    <section class="inventory-section">
+      <div class="section-heading"><div><div class="eyebrow">INVENTARIO</div><h2>Activos de la empresa</h2><p>Busca, consulta y administra tus equipos.</p></div><button id="add-asset" class="button button-primary"><span class="plus">＋</span><span>Agregar activo</span></button></div>
+
+      <div class="toolbar">
+        <label class="search-box" for="search-input"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Buscar por serie, etiqueta o nombre..." autocomplete="off"><button id="clear-search" class="clear-search" aria-label="Limpiar búsqueda" hidden>×</button></label>
+        <button id="scan-button" class="button button-secondary"><span class="scan-icon">▣</span> Escanear</button>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filtrar por estado">
+        <button class="filter-chip active" data-filter="Todos">Todos <span id="count-all">0</span></button>
+        <button class="filter-chip" data-filter="Operativo">Operativos</button>
+        <button class="filter-chip" data-filter="En reparación">En reparación</button>
+        <button class="filter-chip" data-filter="Baja">Baja</button>
+      </div>
+
+      <div id="asset-list" class="asset-list" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-graphic">⌕</span><h3>No encontramos activos</h3><p>Prueba otra búsqueda o agrega un equipo nuevo.</p><button id="empty-add" class="button button-secondary">＋ Agregar activo</button></div>
+      <div id="loading-state" class="loading-state">Cargando inventario<span class="loading-dots">...</span></div>
+    </section>
+    <footer><span class="footer-mark">MTB</span><span>Gestión inteligente de activos</span><span class="footer-version">TURBOPERFORMANCE · 2026</span></footer>
+  </main>
+
+  <dialog id="asset-dialog" class="app-dialog">
+    <form id="asset-form" method="dialog">
+      <div class="dialog-header"><div><div class="eyebrow">REGISTRO DE INVENTARIO</div><h2 id="dialog-title">Nuevo activo</h2><p>Completa la información del equipo.</p></div><button type="button" class="icon-button" data-close="asset-dialog" aria-label="Cerrar">×</button></div>
+      <input id="asset-id" type="hidden">
+      <div class="form-grid">
+        <label class="field"><span>Nombre del equipo <b>*</b></span><input name="nombre" required maxlength="120" placeholder="Ej. Monitor Dell P2422H"></label>
+        <label class="field"><span>Tipo de activo <b>*</b></span><select name="tipo" required><option value="">Selecciona tipo</option><option>Monitor</option><option>CPU</option><option>Laptop</option><option>Teclado</option><option>Mouse</option><option>Impresora</option><option>Otro</option></select></label>
+        <label class="field"><span>Etiqueta empresarial <b>*</b></span><input name="etiqueta" required maxlength="80" placeholder="Ej. TP-MON-001"></label>
+        <label class="field"><span>Número de serie <b>*</b></span><input name="numero_serie" required maxlength="120" placeholder="Número del fabricante"></label>
+        <label class="field"><span>Ubicación</span><input name="ubicacion" maxlength="120" placeholder="Ej. Oficina · Piso 2"></label>
+        <label class="field"><span>Estado</span><select name="estado"><option>Operativo</option><option>En reparación</option><option>Baja</option></select></label>
+        <label class="field field-wide"><span>Notas</span><textarea name="notas" rows="3" maxlength="1000" placeholder="Detalles adicionales del activo..."></textarea></label>
+      </div>
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close="asset-dialog">Cancelar</button><button type="submit" id="save-asset" class="button button-primary">Guardar activo <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="scan-dialog" class="app-dialog scan-dialog">
+    <div class="scan-header"><div><div class="eyebrow">LECTOR DE CÓDIGOS</div><h2>Escanear activo</h2></div><button type="button" class="icon-button" data-close="scan-dialog" aria-label="Cerrar">×</button></div>
+    <div class="camera-frame"><video id="camera-video" playsinline muted></video><div class="scan-guide"><span></span></div><div id="camera-placeholder" class="camera-placeholder"><span class="camera-symbol">▣</span><p>Apunta al código de barras<br>o código QR del activo</p></div></div>
+    <p id="scan-message" class="scan-message">El código se buscará en etiquetas y números de serie.</p>
+    <button id="start-camera" class="button button-primary scan-start">Activar cámara</button>
+    <div class="scan-divider"><span>o ingresa el código manualmente</span></div>
+    <form id="manual-scan-form" class="manual-scan"><input id="manual-scan-input" aria-label="Número de serie o etiqueta" placeholder="Serie o etiqueta del activo"><button class="button button-secondary" type="submit">Buscar</button></form>
+  </dialog>
+
+  <dialog id="delete-dialog" class="app-dialog delete-dialog">
+    <div class="delete-symbol">!</div><h2>¿Eliminar este activo?</h2><p id="delete-copy">Esta acción no se puede deshacer.</p><div class="dialog-actions"><button class="button button-quiet" data-close="delete-dialog">Cancelar</button><button id="confirm-delete" class="button button-danger">Sí, eliminar</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
