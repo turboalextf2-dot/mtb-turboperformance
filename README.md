@@ -31,11 +31,6 @@ Para **instalarla como PWA** o **usar la cámara**, publícala en Azure App Serv
 
 Campos obligatorios: `etiqueta`, `numero_serie`, `nombre` y `tipo`. También admite `ubicacion`, `estado` y `notas`. Etiquetas y números de serie son únicos.
 
-## Nube: Azure DevOps + Azure SQL
-
-**Azure DevOps no es una base de datos**: sirve para alojar el repositorio y automatizar CI/CD. Para datos en la nube, crea una base **Azure SQL Database**, configura su regla de firewall para la aplicación y define `DATABASE_URL` como variable secreta de entorno en App Service:
-
-`mssql+pyodbc://USUARIO:CONTRASEÑA@SERVIDOR.database.windows.net:1433/BASE?driver=ODBC+Driver+18+for+SQL+Server&Encrypt=yes&TrustServerCertificate=no&Connection+Timeout=30`
 
 La aplicación usa el mismo esquema automáticamente. En Azure App Service selecciona Python, configura el inicio como `python app.py` y enlaza el despliegue con el repositorio de Azure DevOps. Instala ODBC Driver 18 para SQL Server en el entorno de ejecución. No guardes contraseñas en el repositorio; usa la configuración de aplicación / Key Vault.
 
