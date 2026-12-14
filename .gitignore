@@ -14,6 +14,7 @@ datos/*.db
 
 # Android / Gradle build output and local SDK paths
 android/.gradle/
+android/.idea/
 android/**/build/
 android/local.properties
 

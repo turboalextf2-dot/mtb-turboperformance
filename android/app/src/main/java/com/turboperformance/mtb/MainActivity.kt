@@ -27,8 +27,8 @@ import android.widget.TextView
 import android.widget.Toast
 import com.google.android.gms.common.moduleinstall.ModuleInstall
 import com.google.android.gms.common.moduleinstall.ModuleInstallRequest
-import com.google.android.gms.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.android.gms.mlkit.vision.codescanner.GmsBarcodeScanning
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -96,7 +96,7 @@ class MainActivity : Activity() {
         top.addView(connect)
         root.addView(top)
 
-        val scroll = ScrollView(this).apply { fillViewport = true }
+        val scroll = ScrollView(this).apply { isFillViewport = true }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(20), dp(18), dp(26))
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
         search = EditText(this).apply {
             hint = "Buscar por etiqueta, serie o nombre…"
             textSize = 13f
-            singleLine = true
+            isSingleLine = true
             setPadding(dp(13), 0, dp(13), 0)
             background = rounded(Color.WHITE, dp(8), Color.rgb(225, 232, 235))
             addTextChangedListener(object : TextWatcher {
